@@ -1,0 +1,1322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BDCitasMedicasModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbCita">
+          <Key>
+            <PropertyRef Name="ConsecutivoCita" />
+          </Key>
+          <Property Name="ConsecutivoCita" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ConsecutivoPaciente" Type="int" Nullable="false" />
+          <Property Name="ConsecutivoMedico" Type="int" Nullable="false" />
+          <Property Name="Fecha" Type="date" Nullable="false" />
+          <Property Name="HoraInicio" Type="time" Precision="0" Nullable="false" />
+          <Property Name="HoraFin" Type="time" Precision="0" Nullable="false" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Observaciones" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="tbEmailConfirmacion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ConsecutivoUsuario" Type="int" Nullable="false" />
+          <Property Name="TokenHash" Type="varbinary" MaxLength="32" Nullable="false" />
+          <Property Name="Expira" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Usado" Type="bit" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FechaHora" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="UsuarioId" Type="int" />
+          <Property Name="Area" Type="nvarchar" MaxLength="50" />
+          <Property Name="Controlador" Type="nvarchar" MaxLength="50" />
+          <Property Name="Accion" Type="nvarchar" MaxLength="50" />
+          <Property Name="Mensaje" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="StackTrace" Type="nvarchar(max)" />
+          <Property Name="DataJson" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="tbEspecialidad">
+          <Key>
+            <PropertyRef Name="ConsecutivoEspecialidad" />
+          </Key>
+          <Property Name="ConsecutivoEspecialidad" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbHorarioMedico">
+          <Key>
+            <PropertyRef Name="ConsecutivoHorario" />
+          </Key>
+          <Property Name="ConsecutivoHorario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ConsecutivoMedico" Type="int" Nullable="false" />
+          <Property Name="DiaSemana" Type="tinyint" Nullable="false" />
+          <Property Name="HoraInicio" Type="time" Precision="0" Nullable="false" />
+          <Property Name="HoraFin" Type="time" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbMedico">
+          <Key>
+            <PropertyRef Name="ConsecutivoMedico" />
+          </Key>
+          <Property Name="ConsecutivoMedico" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Identificacion" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="Correo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+          <Property Name="ConsecutivoUsuario" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbMedicoEspecialidad">
+          <Key>
+            <PropertyRef Name="ConsecutivoMedico" />
+            <PropertyRef Name="ConsecutivoEspecialidad" />
+          </Key>
+          <Property Name="ConsecutivoMedico" Type="int" Nullable="false" />
+          <Property Name="ConsecutivoEspecialidad" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbPerfil">
+          <Key>
+            <PropertyRef Name="ConsecutivoPerfil" />
+          </Key>
+          <Property Name="ConsecutivoPerfil" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="30" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbUsuario">
+          <Key>
+            <PropertyRef Name="ConsecutivoUsuario" />
+          </Key>
+          <Property Name="ConsecutivoUsuario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Identificacion" Type="nvarchar" MaxLength="25" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="CorreoElectronico" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Contrasenna" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+          <Property Name="ConsecutivoPerfil" Type="int" Nullable="false" />
+          <Property Name="EmailConfirmado" Type="bit" Nullable="false" />
+          <Property Name="EmailTokenHash" Type="varbinary" MaxLength="32" />
+          <Property Name="EmailTokenExpira" Type="datetime2" Precision="0" />
+        </EntityType>
+        <Association Name="FK_tbCita_Medico">
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="1" />
+          <End Role="tbCita" Type="Self.tbCita" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Principal>
+            <Dependent Role="tbCita">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbCita_Paciente">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbCita" Type="Self.tbCita" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbCita">
+              <PropertyRef Name="ConsecutivoPaciente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbEmailConfirmacion_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbEmailConfirmacion" Type="Self.tbEmailConfirmacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbEmailConfirmacion">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbErrorLog_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="0..1" />
+          <End Role="tbErrorLog" Type="Self.tbErrorLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbErrorLog">
+              <PropertyRef Name="UsuarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbHorarioMedico_Medico">
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="1" />
+          <End Role="tbHorarioMedico" Type="Self.tbHorarioMedico" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Principal>
+            <Dependent Role="tbHorarioMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbME_Especialidad">
+          <End Role="tbEspecialidad" Type="Self.tbEspecialidad" Multiplicity="1" />
+          <End Role="tbMedicoEspecialidad" Type="Self.tbMedicoEspecialidad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbEspecialidad">
+              <PropertyRef Name="ConsecutivoEspecialidad" />
+            </Principal>
+            <Dependent Role="tbMedicoEspecialidad">
+              <PropertyRef Name="ConsecutivoEspecialidad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbME_Medico">
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="1" />
+          <End Role="tbMedicoEspecialidad" Type="Self.tbMedicoEspecialidad" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Principal>
+            <Dependent Role="tbMedicoEspecialidad">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbMedico_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbMedico">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbUsuario_tbPerfil">
+          <End Role="tbPerfil" Type="Self.tbPerfil" Multiplicity="1" />
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbPerfil">
+              <PropertyRef Name="ConsecutivoPerfil" />
+            </Principal>
+            <Dependent Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoPerfil" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_AgregarEspecialidadMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+          <Parameter Name="ConsecutivoEspecialidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_CambiarContrasena" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="ContrasenaActual" Type="nvarchar" Mode="In" />
+          <Parameter Name="ContrasenaNueva" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_CancelarCita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdCita" Type="int" Mode="In" />
+          <Parameter Name="Motivo" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_ConfirmarEmail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="TokenHash" Type="varbinary" Mode="In" />
+        </Function>
+        <Function Name="sp_CrearEspecialidad" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_DeleteMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_DeleteUsuario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_EditarCita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdCita" Type="int" Mode="In" />
+          <Parameter Name="DoctorId" Type="int" Mode="In" />
+          <Parameter Name="PacienteId" Type="int" Mode="In" />
+          <Parameter Name="Fecha" Type="date" Mode="In" />
+          <Parameter Name="HoraInicio" Type="time" Mode="In" />
+          <Parameter Name="HoraFin" Type="time" Mode="In" />
+          <Parameter Name="Motivo" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_EditarEspecialidad" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoEspecialidad" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Estado" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_EliminarEspecialidad" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoEspecialidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_EmailConfirmacion_Confirmar" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="TokenHash" Type="varbinary" Mode="In" />
+        </Function>
+        <Function Name="sp_EmailConfirmacion_Crear" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="TokenHash" Type="varbinary" Mode="In" />
+          <Parameter Name="Expira" Type="datetime2" Mode="In" />
+        </Function>
+        <Function Name="sp_GetCitas" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_GetCitasPorDoctor" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdUsuario" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetEspecialidadesPorMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetHorariosPorMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetMedicoPorId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetMedicos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_GetUsuarioPorId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetUsuariosPorPerfil" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoPerfil" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertCita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DoctorId" Type="int" Mode="In" />
+          <Parameter Name="PacienteId" Type="int" Mode="In" />
+          <Parameter Name="FechaInicio" Type="datetime" Mode="In" />
+          <Parameter Name="FechaFin" Type="datetime" Mode="In" />
+          <Parameter Name="Motivo" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertHorarioMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+          <Parameter Name="DiaSemana" Type="tinyint" Mode="In" />
+          <Parameter Name="HoraInicio" Type="time" Mode="In" />
+          <Parameter Name="HoraFin" Type="time" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Identificacion" Type="nvarchar" Mode="In" />
+          <Parameter Name="Correo" Type="nvarchar" Mode="In" />
+          <Parameter Name="Estado" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertMedicoEspecialidad" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+          <Parameter Name="ConsecutivoEspecialidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_InsertUsuario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Identificacion" Type="nvarchar" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="CorreoElectronico" Type="nvarchar" Mode="In" />
+          <Parameter Name="Contrasenna" Type="nvarchar" Mode="In" />
+          <Parameter Name="Estado" Type="bit" Mode="In" />
+          <Parameter Name="ConsecutivoPerfil" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_ListarEspecialidades" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_ListarEspecialidadesPorMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_MarcarCitaAtendida" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdCita" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_ReporteResumenGeneral" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FechaInicio" Type="date" Mode="In" />
+          <Parameter Name="FechaFin" Type="date" Mode="In" />
+        </Function>
+        <Function Name="sp_SetEmailToken" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="TokenHash" Type="varbinary" Mode="In" />
+          <Parameter Name="Expira" Type="datetime2" Mode="In" />
+        </Function>
+        <Function Name="sp_UpdateMedico" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoMedico" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Identificacion" Type="nvarchar" Mode="In" />
+          <Parameter Name="Correo" Type="nvarchar" Mode="In" />
+          <Parameter Name="Estado" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_UpdateUsuario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ConsecutivoUsuario" Type="int" Mode="In" />
+          <Parameter Name="Identificacion" Type="nvarchar" Mode="In" />
+          <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+          <Parameter Name="Correo" Type="nvarchar" Mode="In" />
+          <Parameter Name="Estado" Type="bit" Mode="In" />
+          <Parameter Name="ConsecutivoPerfil" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_ValidarSolapeCita" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MedicoId" Type="int" Mode="In" />
+          <Parameter Name="Fecha" Type="date" Mode="In" />
+          <Parameter Name="HoraInicio" Type="time" Mode="In" />
+          <Parameter Name="HoraFin" Type="time" Mode="In" />
+          <Parameter Name="CitaActualId" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="BDCitasMedicasModelStoreContainer">
+          <EntitySet Name="tbCita" EntityType="Self.tbCita" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbEmailConfirmacion" EntityType="Self.tbEmailConfirmacion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbErrorLog" EntityType="Self.tbErrorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbEspecialidad" EntityType="Self.tbEspecialidad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbHorarioMedico" EntityType="Self.tbHorarioMedico" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbMedico" EntityType="Self.tbMedico" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbMedicoEspecialidad" EntityType="Self.tbMedicoEspecialidad" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbPerfil" EntityType="Self.tbPerfil" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbUsuario" EntityType="Self.tbUsuario" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_tbCita_Medico" Association="Self.FK_tbCita_Medico">
+            <End Role="tbMedico" EntitySet="tbMedico" />
+            <End Role="tbCita" EntitySet="tbCita" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbCita_Paciente" Association="Self.FK_tbCita_Paciente">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbCita" EntitySet="tbCita" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbEmailConfirmacion_Usuario" Association="Self.FK_tbEmailConfirmacion_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbEmailConfirmacion" EntitySet="tbEmailConfirmacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbErrorLog_Usuario" Association="Self.FK_tbErrorLog_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbErrorLog" EntitySet="tbErrorLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbHorarioMedico_Medico" Association="Self.FK_tbHorarioMedico_Medico">
+            <End Role="tbMedico" EntitySet="tbMedico" />
+            <End Role="tbHorarioMedico" EntitySet="tbHorarioMedico" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbME_Especialidad" Association="Self.FK_tbME_Especialidad">
+            <End Role="tbEspecialidad" EntitySet="tbEspecialidad" />
+            <End Role="tbMedicoEspecialidad" EntitySet="tbMedicoEspecialidad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbME_Medico" Association="Self.FK_tbME_Medico">
+            <End Role="tbMedico" EntitySet="tbMedico" />
+            <End Role="tbMedicoEspecialidad" EntitySet="tbMedicoEspecialidad" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbMedico_Usuario" Association="Self.FK_tbMedico_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbMedico" EntitySet="tbMedico" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbUsuario_tbPerfil" Association="Self.FK_tbUsuario_tbPerfil">
+            <End Role="tbPerfil" EntitySet="tbPerfil" />
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BDCitasMedicasModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tbCita">
+          <Key>
+            <PropertyRef Name="ConsecutivoCita" />
+          </Key>
+          <Property Name="ConsecutivoCita" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ConsecutivoPaciente" Type="Int32" Nullable="false" />
+          <Property Name="ConsecutivoMedico" Type="Int32" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="HoraInicio" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="HoraFin" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Observaciones" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbMedico" Relationship="Self.FK_tbCita_Medico" FromRole="tbCita" ToRole="tbMedico" />
+          <NavigationProperty Name="tbUsuario" Relationship="Self.FK_tbCita_Paciente" FromRole="tbCita" ToRole="tbUsuario" />
+        </EntityType>
+        <EntityType Name="tbEmailConfirmacion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ConsecutivoUsuario" Type="Int32" Nullable="false" />
+          <Property Name="TokenHash" Type="Binary" MaxLength="32" FixedLength="false" Nullable="false" />
+          <Property Name="Expira" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Usado" Type="Boolean" Nullable="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="tbUsuario" Relationship="Self.FK_tbEmailConfirmacion_Usuario" FromRole="tbEmailConfirmacion" ToRole="tbUsuario" />
+        </EntityType>
+        <EntityType Name="tbErrorLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FechaHora" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="UsuarioId" Type="Int32" />
+          <Property Name="Area" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Controlador" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Accion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Mensaje" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StackTrace" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DataJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbUsuario" Relationship="Self.FK_tbErrorLog_Usuario" FromRole="tbErrorLog" ToRole="tbUsuario" />
+        </EntityType>
+        <EntityType Name="tbEspecialidad">
+          <Key>
+            <PropertyRef Name="ConsecutivoEspecialidad" />
+          </Key>
+          <Property Name="ConsecutivoEspecialidad" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="tbMedico" Relationship="Self.tbMedicoEspecialidad" FromRole="tbEspecialidad" ToRole="tbMedico" />
+        </EntityType>
+        <EntityType Name="tbHorarioMedico">
+          <Key>
+            <PropertyRef Name="ConsecutivoHorario" />
+          </Key>
+          <Property Name="ConsecutivoHorario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ConsecutivoMedico" Type="Int32" Nullable="false" />
+          <Property Name="DiaSemana" Type="Byte" Nullable="false" />
+          <Property Name="HoraInicio" Type="Time" Nullable="false" Precision="0" />
+          <Property Name="HoraFin" Type="Time" Nullable="false" Precision="0" />
+          <NavigationProperty Name="tbMedico" Relationship="Self.FK_tbHorarioMedico_Medico" FromRole="tbHorarioMedico" ToRole="tbMedico" />
+        </EntityType>
+        <EntityType Name="tbMedico">
+          <Key>
+            <PropertyRef Name="ConsecutivoMedico" />
+          </Key>
+          <Property Name="ConsecutivoMedico" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Identificacion" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Correo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <Property Name="ConsecutivoUsuario" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="tbCita" Relationship="Self.FK_tbCita_Medico" FromRole="tbMedico" ToRole="tbCita" />
+          <NavigationProperty Name="tbHorarioMedico" Relationship="Self.FK_tbHorarioMedico_Medico" FromRole="tbMedico" ToRole="tbHorarioMedico" />
+          <NavigationProperty Name="tbUsuario" Relationship="Self.FK_tbMedico_Usuario" FromRole="tbMedico" ToRole="tbUsuario" />
+          <NavigationProperty Name="tbEspecialidad" Relationship="Self.tbMedicoEspecialidad" FromRole="tbMedico" ToRole="tbEspecialidad" />
+        </EntityType>
+        <EntityType Name="tbPerfil">
+          <Key>
+            <PropertyRef Name="ConsecutivoPerfil" />
+          </Key>
+          <Property Name="ConsecutivoPerfil" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="tbUsuario" Relationship="Self.FK_tbUsuario_tbPerfil" FromRole="tbPerfil" ToRole="tbUsuario" />
+        </EntityType>
+        <EntityType Name="tbUsuario">
+          <Key>
+            <PropertyRef Name="ConsecutivoUsuario" />
+          </Key>
+          <Property Name="ConsecutivoUsuario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Identificacion" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CorreoElectronico" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Contrasenna" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <Property Name="ConsecutivoPerfil" Type="Int32" Nullable="false" />
+          <Property Name="EmailConfirmado" Type="Boolean" Nullable="false" />
+          <Property Name="EmailTokenHash" Type="Binary" MaxLength="32" FixedLength="false" />
+          <Property Name="EmailTokenExpira" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="tbCita" Relationship="Self.FK_tbCita_Paciente" FromRole="tbUsuario" ToRole="tbCita" />
+          <NavigationProperty Name="tbEmailConfirmacion" Relationship="Self.FK_tbEmailConfirmacion_Usuario" FromRole="tbUsuario" ToRole="tbEmailConfirmacion" />
+          <NavigationProperty Name="tbErrorLog" Relationship="Self.FK_tbErrorLog_Usuario" FromRole="tbUsuario" ToRole="tbErrorLog" />
+          <NavigationProperty Name="tbMedico" Relationship="Self.FK_tbMedico_Usuario" FromRole="tbUsuario" ToRole="tbMedico" />
+          <NavigationProperty Name="tbPerfil" Relationship="Self.FK_tbUsuario_tbPerfil" FromRole="tbUsuario" ToRole="tbPerfil" />
+        </EntityType>
+        <Association Name="FK_tbCita_Medico">
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="1" />
+          <End Role="tbCita" Type="Self.tbCita" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Principal>
+            <Dependent Role="tbCita">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbCita_Paciente">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbCita" Type="Self.tbCita" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbCita">
+              <PropertyRef Name="ConsecutivoPaciente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbEmailConfirmacion_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbEmailConfirmacion" Type="Self.tbEmailConfirmacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbEmailConfirmacion">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbErrorLog_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="0..1" />
+          <End Role="tbErrorLog" Type="Self.tbErrorLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbErrorLog">
+              <PropertyRef Name="UsuarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbHorarioMedico_Medico">
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="1" />
+          <End Role="tbHorarioMedico" Type="Self.tbHorarioMedico" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Principal>
+            <Dependent Role="tbHorarioMedico">
+              <PropertyRef Name="ConsecutivoMedico" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbMedico_Usuario">
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="1" />
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Principal>
+            <Dependent Role="tbMedico">
+              <PropertyRef Name="ConsecutivoUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbUsuario_tbPerfil">
+          <End Role="tbPerfil" Type="Self.tbPerfil" Multiplicity="1" />
+          <End Role="tbUsuario" Type="Self.tbUsuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbPerfil">
+              <PropertyRef Name="ConsecutivoPerfil" />
+            </Principal>
+            <Dependent Role="tbUsuario">
+              <PropertyRef Name="ConsecutivoPerfil" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="tbMedicoEspecialidad">
+          <End Role="tbEspecialidad" Type="Self.tbEspecialidad" Multiplicity="*" />
+          <End Role="tbMedico" Type="Self.tbMedico" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="BDCitasMedicasEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbCita" EntityType="Self.tbCita" />
+          <EntitySet Name="tbEmailConfirmacion" EntityType="Self.tbEmailConfirmacion" />
+          <EntitySet Name="tbErrorLog" EntityType="Self.tbErrorLog" />
+          <EntitySet Name="tbEspecialidad" EntityType="Self.tbEspecialidad" />
+          <EntitySet Name="tbHorarioMedico" EntityType="Self.tbHorarioMedico" />
+          <EntitySet Name="tbMedico" EntityType="Self.tbMedico" />
+          <EntitySet Name="tbPerfil" EntityType="Self.tbPerfil" />
+          <EntitySet Name="tbUsuario" EntityType="Self.tbUsuario" />
+          <AssociationSet Name="FK_tbCita_Medico" Association="Self.FK_tbCita_Medico">
+            <End Role="tbMedico" EntitySet="tbMedico" />
+            <End Role="tbCita" EntitySet="tbCita" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbCita_Paciente" Association="Self.FK_tbCita_Paciente">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbCita" EntitySet="tbCita" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbEmailConfirmacion_Usuario" Association="Self.FK_tbEmailConfirmacion_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbEmailConfirmacion" EntitySet="tbEmailConfirmacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbErrorLog_Usuario" Association="Self.FK_tbErrorLog_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbErrorLog" EntitySet="tbErrorLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbHorarioMedico_Medico" Association="Self.FK_tbHorarioMedico_Medico">
+            <End Role="tbMedico" EntitySet="tbMedico" />
+            <End Role="tbHorarioMedico" EntitySet="tbHorarioMedico" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbMedico_Usuario" Association="Self.FK_tbMedico_Usuario">
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+            <End Role="tbMedico" EntitySet="tbMedico" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbUsuario_tbPerfil" Association="Self.FK_tbUsuario_tbPerfil">
+            <End Role="tbPerfil" EntitySet="tbPerfil" />
+            <End Role="tbUsuario" EntitySet="tbUsuario" />
+          </AssociationSet>
+          <AssociationSet Name="tbMedicoEspecialidad" Association="Self.tbMedicoEspecialidad">
+            <End Role="tbEspecialidad" EntitySet="tbEspecialidad" />
+            <End Role="tbMedico" EntitySet="tbMedico" />
+          </AssociationSet>
+          <FunctionImport Name="sp_AgregarEspecialidadMedico">
+            <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+            <Parameter Name="ConsecutivoEspecialidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CambiarContrasena" ReturnType="Collection(BDCitasMedicasModel.sp_CambiarContrasena_Result)">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="ContrasenaActual" Mode="In" Type="String" />
+            <Parameter Name="ContrasenaNueva" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CancelarCita" ReturnType="Collection(BDCitasMedicasModel.sp_CancelarCita_Result)">
+            <Parameter Name="IdCita" Mode="In" Type="Int32" />
+            <Parameter Name="Motivo" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ConfirmarEmail" ReturnType="Collection(BDCitasMedicasModel.sp_ConfirmarEmail_Result)">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="TokenHash" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_CrearEspecialidad">
+          <Parameter Name="Nombre" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DeleteMedico" ReturnType="Collection(BDCitasMedicasModel.sp_DeleteMedico_Result)">
+          <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DeleteUsuario" ReturnType="Collection(BDCitasMedicasModel.sp_DeleteUsuario_Result)">
+          <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EditarCita" ReturnType="Collection(BDCitasMedicasModel.sp_EditarCita_Result)">
+            <Parameter Name="IdCita" Mode="In" Type="Int32" />
+            <Parameter Name="DoctorId" Mode="In" Type="Int32" />
+            <Parameter Name="PacienteId" Mode="In" Type="Int32" />
+            <Parameter Name="Fecha" Mode="In" Type="DateTime" />
+            <Parameter Name="HoraInicio" Mode="In" Type="Time" />
+            <Parameter Name="HoraFin" Mode="In" Type="Time" />
+            <Parameter Name="Motivo" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EditarEspecialidad">
+            <Parameter Name="ConsecutivoEspecialidad" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Estado" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EliminarEspecialidad">
+          <Parameter Name="ConsecutivoEspecialidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EmailConfirmacion_Confirmar" ReturnType="Collection(BDCitasMedicasModel.sp_EmailConfirmacion_Confirmar_Result)">
+          <Parameter Name="TokenHash" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_EmailConfirmacion_Crear" ReturnType="Collection(BDCitasMedicasModel.sp_EmailConfirmacion_Crear_Result)">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="TokenHash" Mode="In" Type="Binary" />
+            <Parameter Name="Expira" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetCitas" ReturnType="Collection(BDCitasMedicasModel.sp_GetCitas_Result)" />
+          <FunctionImport Name="sp_GetCitasPorDoctor" ReturnType="Collection(BDCitasMedicasModel.sp_GetCitasPorDoctor_Result)">
+          <Parameter Name="IdUsuario" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetEspecialidadesPorMedico" ReturnType="Collection(BDCitasMedicasModel.sp_GetEspecialidadesPorMedico_Result)">
+          <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetHorariosPorMedico" ReturnType="Collection(BDCitasMedicasModel.sp_GetHorariosPorMedico_Result)">
+          <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetMedicoPorId" ReturnType="Collection(BDCitasMedicasModel.sp_GetMedicoPorId_Result)">
+          <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetMedicos" ReturnType="Collection(BDCitasMedicasModel.sp_GetMedicos_Result)" />
+          <FunctionImport Name="sp_GetUsuarioPorId" ReturnType="Collection(BDCitasMedicasModel.sp_GetUsuarioPorId_Result)">
+          <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetUsuariosPorPerfil" ReturnType="Collection(BDCitasMedicasModel.sp_GetUsuariosPorPerfil_Result)">
+          <Parameter Name="ConsecutivoPerfil" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertCita" ReturnType="Collection(BDCitasMedicasModel.sp_InsertCita_Result)">
+            <Parameter Name="DoctorId" Mode="In" Type="Int32" />
+            <Parameter Name="PacienteId" Mode="In" Type="Int32" />
+            <Parameter Name="FechaInicio" Mode="In" Type="DateTime" />
+            <Parameter Name="FechaFin" Mode="In" Type="DateTime" />
+            <Parameter Name="Motivo" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertHorarioMedico">
+            <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+            <Parameter Name="DiaSemana" Mode="In" Type="Byte" />
+            <Parameter Name="HoraInicio" Mode="In" Type="Time" />
+            <Parameter Name="HoraFin" Mode="In" Type="Time" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertMedico" ReturnType="Collection(BDCitasMedicasModel.sp_InsertMedico_Result)">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Identificacion" Mode="In" Type="String" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Estado" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertMedicoEspecialidad">
+            <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+            <Parameter Name="ConsecutivoEspecialidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_InsertUsuario" ReturnType="Collection(BDCitasMedicasModel.sp_InsertUsuario_Result)">
+            <Parameter Name="Identificacion" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="CorreoElectronico" Mode="In" Type="String" />
+            <Parameter Name="Contrasenna" Mode="In" Type="String" />
+            <Parameter Name="Estado" Mode="In" Type="Boolean" />
+            <Parameter Name="ConsecutivoPerfil" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ListarEspecialidades" ReturnType="Collection(BDCitasMedicasModel.sp_ListarEspecialidades_Result)" />
+          <FunctionImport Name="sp_ListarEspecialidadesPorMedico" ReturnType="Collection(BDCitasMedicasModel.sp_ListarEspecialidadesPorMedico_Result)">
+          <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_MarcarCitaAtendida" ReturnType="Collection(BDCitasMedicasModel.sp_MarcarCitaAtendida_Result)">
+          <Parameter Name="IdCita" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ReporteResumenGeneral" ReturnType="Collection(BDCitasMedicasModel.sp_ReporteResumenGeneral_Result)">
+            <Parameter Name="FechaInicio" Mode="In" Type="DateTime" />
+            <Parameter Name="FechaFin" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_SetEmailToken">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="TokenHash" Mode="In" Type="Binary" />
+            <Parameter Name="Expira" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_UpdateMedico" ReturnType="Collection(BDCitasMedicasModel.sp_UpdateMedico_Result)">
+            <Parameter Name="ConsecutivoMedico" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Identificacion" Mode="In" Type="String" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Estado" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_UpdateUsuario" ReturnType="Collection(BDCitasMedicasModel.sp_UpdateUsuario_Result)">
+            <Parameter Name="ConsecutivoUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="Identificacion" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Estado" Mode="In" Type="Boolean" />
+            <Parameter Name="ConsecutivoPerfil" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_ValidarSolapeCita" ReturnType="Collection(BDCitasMedicasModel.sp_ValidarSolapeCita_Result)">
+            <Parameter Name="MedicoId" Mode="In" Type="Int32" />
+            <Parameter Name="Fecha" Mode="In" Type="DateTime" />
+            <Parameter Name="HoraInicio" Mode="In" Type="Time" />
+            <Parameter Name="HoraFin" Mode="In" Type="Time" />
+            <Parameter Name="CitaActualId" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="sp_CambiarContrasena_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="true" />
+          <Property Type="String" Name="Mensaje" Nullable="true" MaxLength="200" />
+        </ComplexType>
+        <ComplexType Name="sp_CancelarCita_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="29" />
+        </ComplexType>
+        <ComplexType Name="sp_ConfirmarEmail_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="18" />
+        </ComplexType>
+        <ComplexType Name="sp_DeleteMedico_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="25" />
+        </ComplexType>
+        <ComplexType Name="sp_DeleteUsuario_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="true" />
+          <Property Type="String" Name="Mensaje" Nullable="true" MaxLength="200" />
+        </ComplexType>
+        <ComplexType Name="sp_EditarCita_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="47" />
+        </ComplexType>
+        <ComplexType Name="sp_EmailConfirmacion_Confirmar_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="26" />
+        </ComplexType>
+        <ComplexType Name="sp_EmailConfirmacion_Crear_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="13" />
+        </ComplexType>
+        <ComplexType Name="sp_GetCitas_Result">
+          <Property Type="Int32" Name="IdCita" Nullable="false" />
+          <Property Type="Int32" Name="IdDoctor" Nullable="false" />
+          <Property Type="Int32" Name="IdPaciente" Nullable="false" />
+          <Property Type="String" Name="NombreDoctor" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="NombrePaciente" Nullable="false" MaxLength="120" />
+          <Property Type="DateTime" Name="FechaHoraInicio" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="FechaHoraFin" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Motivo" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Estado" Nullable="false" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="sp_GetCitasPorDoctor_Result">
+          <Property Type="Int32" Name="IdCita" Nullable="false" />
+          <Property Type="String" Name="NombrePaciente" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="NombreDoctor" Nullable="false" MaxLength="120" />
+          <Property Type="DateTime" Name="FechaHoraInicio" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="FechaHoraFin" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Motivo" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="Estado" Nullable="false" MaxLength="20" />
+          <Property Type="Int32" Name="IdDoctor" Nullable="false" />
+          <Property Type="Int32" Name="IdPaciente" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetEspecialidadesPorMedico_Result">
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoEspecialidad" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetHorariosPorMedico_Result">
+          <Property Type="Int32" Name="ConsecutivoHorario" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="false" />
+          <Property Type="Byte" Name="DiaSemana" Nullable="false" />
+          <Property Type="Time" Name="HoraInicio" Nullable="false" />
+          <Property Type="Time" Name="HoraFin" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetMedicoPorId_Result">
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="Identificacion" Nullable="false" MaxLength="25" />
+          <Property Type="String" Name="CorreoElectronico" Nullable="false" MaxLength="150" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoUsuario" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetMedicos_Result">
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="Identificacion" Nullable="false" MaxLength="25" />
+          <Property Type="String" Name="CorreoElectronico" Nullable="false" MaxLength="150" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoUsuario" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetUsuarioPorId_Result">
+          <Property Type="Int32" Name="ConsecutivoUsuario" Nullable="false" />
+          <Property Type="String" Name="Identificacion" Nullable="false" MaxLength="25" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="CorreoElectronico" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="Contrasenna" Nullable="false" MaxLength="100" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoPerfil" Nullable="false" />
+          <Property Type="String" Name="NombrePerfil" Nullable="false" MaxLength="30" />
+        </ComplexType>
+        <ComplexType Name="sp_GetUsuariosPorPerfil_Result">
+          <Property Type="Int32" Name="ConsecutivoUsuario" Nullable="false" />
+          <Property Type="String" Name="Identificacion" Nullable="false" MaxLength="25" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="120" />
+          <Property Type="String" Name="CorreoElectronico" Nullable="false" MaxLength="150" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoPerfil" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_InsertCita_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="47" />
+        </ComplexType>
+        <ComplexType Name="sp_InsertMedico_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="true" />
+          <Property Type="String" Name="Mensaje" Nullable="true" MaxLength="200" />
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_InsertUsuario_Result">
+          <Property Type="Int32" Name="Ok" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoUsuario" Nullable="true" />
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_ListarEspecialidades_Result">
+          <Property Type="Int32" Name="ConsecutivoEspecialidad" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="120" />
+          <Property Type="Boolean" Name="Estado" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_ListarEspecialidadesPorMedico_Result">
+          <Property Type="Int32" Name="ConsecutivoMedico" Nullable="false" />
+          <Property Type="Int32" Name="ConsecutivoEspecialidad" Nullable="false" />
+          <Property Type="String" Name="NombreEspecialidad" Nullable="false" MaxLength="120" />
+        </ComplexType>
+        <ComplexType Name="sp_MarcarCitaAtendida_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="31" />
+        </ComplexType>
+        <ComplexType Name="sp_ReporteResumenGeneral_Result">
+          <Property Type="Int32" Name="TotalCitas" Nullable="true" />
+          <Property Type="Int32" Name="CitasProgramadas" Nullable="true" />
+          <Property Type="Int32" Name="CitasCompletadas" Nullable="true" />
+          <Property Type="Int32" Name="CitasCanceladas" Nullable="true" />
+          <Property Type="Int32" Name="TotalMedicos" Nullable="true" />
+          <Property Type="Int32" Name="TotalPacientes" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_UpdateMedico_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="Mensaje" Nullable="false" MaxLength="25" />
+        </ComplexType>
+        <ComplexType Name="sp_UpdateUsuario_Result">
+          <Property Type="Int32" Name="Codigo" Nullable="true" />
+          <Property Type="String" Name="Mensaje" Nullable="true" MaxLength="200" />
+        </ComplexType>
+        <ComplexType Name="sp_ValidarSolapeCita_Result">
+          <Property Type="Int32" Name="HayFueraHorario" Nullable="true" />
+          <Property Type="Int32" Name="HaySolape" Nullable="true" />
+          <Property Type="Int32" Name="ConsecutivoCitaChoque" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BDCitasMedicasModelStoreContainer" CdmEntityContainer="BDCitasMedicasEntities">
+          <EntitySetMapping Name="tbCita">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbCita">
+              <MappingFragment StoreEntitySet="tbCita">
+                <ScalarProperty Name="ConsecutivoCita" ColumnName="ConsecutivoCita" />
+                <ScalarProperty Name="ConsecutivoPaciente" ColumnName="ConsecutivoPaciente" />
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="HoraInicio" ColumnName="HoraInicio" />
+                <ScalarProperty Name="HoraFin" ColumnName="HoraFin" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Observaciones" ColumnName="Observaciones" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbEmailConfirmacion">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbEmailConfirmacion">
+              <MappingFragment StoreEntitySet="tbEmailConfirmacion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+                <ScalarProperty Name="TokenHash" ColumnName="TokenHash" />
+                <ScalarProperty Name="Expira" ColumnName="Expira" />
+                <ScalarProperty Name="Usado" ColumnName="Usado" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbErrorLog">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbErrorLog">
+              <MappingFragment StoreEntitySet="tbErrorLog">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FechaHora" ColumnName="FechaHora" />
+                <ScalarProperty Name="UsuarioId" ColumnName="UsuarioId" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Controlador" ColumnName="Controlador" />
+                <ScalarProperty Name="Accion" ColumnName="Accion" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+                <ScalarProperty Name="StackTrace" ColumnName="StackTrace" />
+                <ScalarProperty Name="DataJson" ColumnName="DataJson" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbEspecialidad">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbEspecialidad">
+              <MappingFragment StoreEntitySet="tbEspecialidad">
+                <ScalarProperty Name="ConsecutivoEspecialidad" ColumnName="ConsecutivoEspecialidad" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbHorarioMedico">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbHorarioMedico">
+              <MappingFragment StoreEntitySet="tbHorarioMedico">
+                <ScalarProperty Name="ConsecutivoHorario" ColumnName="ConsecutivoHorario" />
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="DiaSemana" ColumnName="DiaSemana" />
+                <ScalarProperty Name="HoraInicio" ColumnName="HoraInicio" />
+                <ScalarProperty Name="HoraFin" ColumnName="HoraFin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbMedico">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbMedico">
+              <MappingFragment StoreEntitySet="tbMedico">
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbPerfil">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbPerfil">
+              <MappingFragment StoreEntitySet="tbPerfil">
+                <ScalarProperty Name="ConsecutivoPerfil" ColumnName="ConsecutivoPerfil" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbUsuario">
+            <EntityTypeMapping TypeName="BDCitasMedicasModel.tbUsuario">
+              <MappingFragment StoreEntitySet="tbUsuario">
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="CorreoElectronico" ColumnName="CorreoElectronico" />
+                <ScalarProperty Name="Contrasenna" ColumnName="Contrasenna" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoPerfil" ColumnName="ConsecutivoPerfil" />
+                <ScalarProperty Name="EmailConfirmado" ColumnName="EmailConfirmado" />
+                <ScalarProperty Name="EmailTokenHash" ColumnName="EmailTokenHash" />
+                <ScalarProperty Name="EmailTokenExpira" ColumnName="EmailTokenExpira" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="tbMedicoEspecialidad" TypeName="BDCitasMedicasModel.tbMedicoEspecialidad" StoreEntitySet="tbMedicoEspecialidad">
+            <EndProperty Name="tbEspecialidad">
+              <ScalarProperty Name="ConsecutivoEspecialidad" ColumnName="ConsecutivoEspecialidad" />
+            </EndProperty>
+            <EndProperty Name="tbMedico">
+              <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <FunctionImportMapping FunctionImportName="sp_AgregarEspecialidadMedico" FunctionName="BDCitasMedicasModel.Store.sp_AgregarEspecialidadMedico" />
+          <FunctionImportMapping FunctionImportName="sp_CambiarContrasena" FunctionName="BDCitasMedicasModel.Store.sp_CambiarContrasena">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_CambiarContrasena_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_CancelarCita" FunctionName="BDCitasMedicasModel.Store.sp_CancelarCita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_CancelarCita_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ConfirmarEmail" FunctionName="BDCitasMedicasModel.Store.sp_ConfirmarEmail">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_ConfirmarEmail_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_CrearEspecialidad" FunctionName="BDCitasMedicasModel.Store.sp_CrearEspecialidad" />
+          <FunctionImportMapping FunctionImportName="sp_DeleteMedico" FunctionName="BDCitasMedicasModel.Store.sp_DeleteMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_DeleteMedico_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_DeleteUsuario" FunctionName="BDCitasMedicasModel.Store.sp_DeleteUsuario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_DeleteUsuario_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_EditarCita" FunctionName="BDCitasMedicasModel.Store.sp_EditarCita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_EditarCita_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_EditarEspecialidad" FunctionName="BDCitasMedicasModel.Store.sp_EditarEspecialidad" />
+          <FunctionImportMapping FunctionImportName="sp_EliminarEspecialidad" FunctionName="BDCitasMedicasModel.Store.sp_EliminarEspecialidad" />
+          <FunctionImportMapping FunctionImportName="sp_EmailConfirmacion_Confirmar" FunctionName="BDCitasMedicasModel.Store.sp_EmailConfirmacion_Confirmar">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_EmailConfirmacion_Confirmar_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_EmailConfirmacion_Crear" FunctionName="BDCitasMedicasModel.Store.sp_EmailConfirmacion_Crear">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_EmailConfirmacion_Crear_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetCitas" FunctionName="BDCitasMedicasModel.Store.sp_GetCitas">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetCitas_Result">
+                <ScalarProperty Name="IdCita" ColumnName="IdCita" />
+                <ScalarProperty Name="IdDoctor" ColumnName="IdDoctor" />
+                <ScalarProperty Name="IdPaciente" ColumnName="IdPaciente" />
+                <ScalarProperty Name="NombreDoctor" ColumnName="NombreDoctor" />
+                <ScalarProperty Name="NombrePaciente" ColumnName="NombrePaciente" />
+                <ScalarProperty Name="FechaHoraInicio" ColumnName="FechaHoraInicio" />
+                <ScalarProperty Name="FechaHoraFin" ColumnName="FechaHoraFin" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetCitasPorDoctor" FunctionName="BDCitasMedicasModel.Store.sp_GetCitasPorDoctor">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetCitasPorDoctor_Result">
+                <ScalarProperty Name="IdCita" ColumnName="IdCita" />
+                <ScalarProperty Name="NombrePaciente" ColumnName="NombrePaciente" />
+                <ScalarProperty Name="NombreDoctor" ColumnName="NombreDoctor" />
+                <ScalarProperty Name="FechaHoraInicio" ColumnName="FechaHoraInicio" />
+                <ScalarProperty Name="FechaHoraFin" ColumnName="FechaHoraFin" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="IdDoctor" ColumnName="IdDoctor" />
+                <ScalarProperty Name="IdPaciente" ColumnName="IdPaciente" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetEspecialidadesPorMedico" FunctionName="BDCitasMedicasModel.Store.sp_GetEspecialidadesPorMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetEspecialidadesPorMedico_Result">
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="ConsecutivoEspecialidad" ColumnName="ConsecutivoEspecialidad" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetHorariosPorMedico" FunctionName="BDCitasMedicasModel.Store.sp_GetHorariosPorMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetHorariosPorMedico_Result">
+                <ScalarProperty Name="ConsecutivoHorario" ColumnName="ConsecutivoHorario" />
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="DiaSemana" ColumnName="DiaSemana" />
+                <ScalarProperty Name="HoraInicio" ColumnName="HoraInicio" />
+                <ScalarProperty Name="HoraFin" ColumnName="HoraFin" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetMedicoPorId" FunctionName="BDCitasMedicasModel.Store.sp_GetMedicoPorId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetMedicoPorId_Result">
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="CorreoElectronico" ColumnName="CorreoElectronico" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetMedicos" FunctionName="BDCitasMedicasModel.Store.sp_GetMedicos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetMedicos_Result">
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="CorreoElectronico" ColumnName="CorreoElectronico" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetUsuarioPorId" FunctionName="BDCitasMedicasModel.Store.sp_GetUsuarioPorId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetUsuarioPorId_Result">
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="CorreoElectronico" ColumnName="CorreoElectronico" />
+                <ScalarProperty Name="Contrasenna" ColumnName="Contrasenna" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoPerfil" ColumnName="ConsecutivoPerfil" />
+                <ScalarProperty Name="NombrePerfil" ColumnName="NombrePerfil" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetUsuariosPorPerfil" FunctionName="BDCitasMedicasModel.Store.sp_GetUsuariosPorPerfil">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_GetUsuariosPorPerfil_Result">
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="CorreoElectronico" ColumnName="CorreoElectronico" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="ConsecutivoPerfil" ColumnName="ConsecutivoPerfil" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_InsertCita" FunctionName="BDCitasMedicasModel.Store.sp_InsertCita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_InsertCita_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_InsertHorarioMedico" FunctionName="BDCitasMedicasModel.Store.sp_InsertHorarioMedico" />
+          <FunctionImportMapping FunctionImportName="sp_InsertMedico" FunctionName="BDCitasMedicasModel.Store.sp_InsertMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_InsertMedico_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_InsertMedicoEspecialidad" FunctionName="BDCitasMedicasModel.Store.sp_InsertMedicoEspecialidad" />
+          <FunctionImportMapping FunctionImportName="sp_InsertUsuario" FunctionName="BDCitasMedicasModel.Store.sp_InsertUsuario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_InsertUsuario_Result">
+                <ScalarProperty Name="Ok" ColumnName="Ok" />
+                <ScalarProperty Name="ConsecutivoUsuario" ColumnName="ConsecutivoUsuario" />
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ListarEspecialidades" FunctionName="BDCitasMedicasModel.Store.sp_ListarEspecialidades">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_ListarEspecialidades_Result">
+                <ScalarProperty Name="ConsecutivoEspecialidad" ColumnName="ConsecutivoEspecialidad" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ListarEspecialidadesPorMedico" FunctionName="BDCitasMedicasModel.Store.sp_ListarEspecialidadesPorMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_ListarEspecialidadesPorMedico_Result">
+                <ScalarProperty Name="ConsecutivoMedico" ColumnName="ConsecutivoMedico" />
+                <ScalarProperty Name="ConsecutivoEspecialidad" ColumnName="ConsecutivoEspecialidad" />
+                <ScalarProperty Name="NombreEspecialidad" ColumnName="NombreEspecialidad" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_MarcarCitaAtendida" FunctionName="BDCitasMedicasModel.Store.sp_MarcarCitaAtendida">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_MarcarCitaAtendida_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ReporteResumenGeneral" FunctionName="BDCitasMedicasModel.Store.sp_ReporteResumenGeneral">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_ReporteResumenGeneral_Result">
+                <ScalarProperty Name="TotalCitas" ColumnName="TotalCitas" />
+                <ScalarProperty Name="CitasProgramadas" ColumnName="CitasProgramadas" />
+                <ScalarProperty Name="CitasCompletadas" ColumnName="CitasCompletadas" />
+                <ScalarProperty Name="CitasCanceladas" ColumnName="CitasCanceladas" />
+                <ScalarProperty Name="TotalMedicos" ColumnName="TotalMedicos" />
+                <ScalarProperty Name="TotalPacientes" ColumnName="TotalPacientes" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_SetEmailToken" FunctionName="BDCitasMedicasModel.Store.sp_SetEmailToken" />
+          <FunctionImportMapping FunctionImportName="sp_UpdateMedico" FunctionName="BDCitasMedicasModel.Store.sp_UpdateMedico">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_UpdateMedico_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_UpdateUsuario" FunctionName="BDCitasMedicasModel.Store.sp_UpdateUsuario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_UpdateUsuario_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_ValidarSolapeCita" FunctionName="BDCitasMedicasModel.Store.sp_ValidarSolapeCita">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BDCitasMedicasModel.sp_ValidarSolapeCita_Result">
+                <ScalarProperty Name="HayFueraHorario" ColumnName="HayFueraHorario" />
+                <ScalarProperty Name="HaySolape" ColumnName="HaySolape" />
+                <ScalarProperty Name="ConsecutivoCitaChoque" ColumnName="ConsecutivoCitaChoque" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

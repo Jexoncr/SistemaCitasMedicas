@@ -1,0 +1,23 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutInterno.cshtml";
+    ViewBag.Title = "Confirmación de correo";
+}
+
+<div class="container mt-4">
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">
+            <h4>Listo</h4>
+            <p>@ViewBag.Success</p>
+            <a class="btn btn-primary" href="@Url.Action("Index","Home")">Ir al inicio</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <h4>No se pudo confirmar</h4>
+            <p>@(ViewBag.Error ?? "Error desconocido.")</p>
+            <a class="btn btn-secondary" href="@Url.Action("Register","Home")">Volver a registro</a>
+        </div>
+    }
+</div>

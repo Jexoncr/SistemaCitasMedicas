@@ -1,0 +1,351 @@
+@{
+    Layout = "~/Views/Shared/_LayoutInterno.cshtml";
+    ViewBag.Title = "Agendar Cita | Paciente";
+    var medicos = ViewBag.Medicos as System.Collections.Generic.List<System.Web.Mvc.SelectListItem> ?? new System.Collections.Generic.List<System.Web.Mvc.SelectListItem>();
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2>Agendar Nueva Cita</h2>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Index", "CitasPaciente")" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @ViewBag.Error
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            @using (Html.BeginForm("Crear", "CitasPaciente", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="consecutivoMedico">M&eacute;dico <span class="text-danger">*</span></label>
+                    <select id="consecutivoMedico" name="consecutivoMedico" class="form-control" required>
+                        <option value="" id="placeholder-medico">Seleccione un m&eacute;dico</option>
+                        @foreach (var medico in medicos)
+                        {
+                            <option value="@medico.Value">@medico.Text</option>
+                        }
+                    </select>
+                    <div class="invalid-feedback">
+                        Por favor seleccione un m&eacute;dico.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="fecha" name="fecha" required />
+                    <div class="invalid-feedback">
+                        Por favor ingrese una fecha.
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Hora Inicio <span class="text-danger">*</span></label>
+                            <div class="row">
+                                <div class="col-4">
+                                    <select class="form-control" id="horaInicioHora" required>
+                                        <option value="">Hora</option>
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" id="horaInicioMinuto" required>
+                                        <option value="">Min</option>
+                                        @for (int i = 0; i < 60; i += 15)
+                                        {
+                                            <option value="@i.ToString("00")">@i.ToString("00")</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" id="horaInicioPeriodo" required>
+                                        <option value="">AM/PM</option>
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <input type="hidden" id="horaInicio24" name="horaInicio" />
+                            <div class="invalid-feedback d-block" id="errorHoraInicio" style="display: none !important;">
+                                Por favor seleccione hora, minutos y AM/PM.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Hora Fin <span class="text-danger">*</span></label>
+                            <div class="row">
+                                <div class="col-4">
+                                    <select class="form-control" id="horaFinHora" required>
+                                        <option value="">Hora</option>
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" id="horaFinMinuto" required>
+                                        <option value="">Min</option>
+                                        @for (int i = 0; i < 60; i += 15)
+                                        {
+                                            <option value="@i.ToString("00")">@i.ToString("00")</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" id="horaFinPeriodo" required>
+                                        <option value="">AM/PM</option>
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <input type="hidden" id="horaFin24" name="horaFin" />
+                            <div class="invalid-feedback d-block" id="errorHoraFin" style="display: none !important;">
+                                Por favor seleccione hora, minutos y AM/PM.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea class="form-control" id="observaciones" name="observaciones" rows="3" maxlength="500" placeholder="Observaciones opcionales sobre la cita..."></textarea>
+                    <small class="form-text text-muted">M&aacute;ximo 500 caracteres.</small>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Agendar Cita
+                    </button>
+                    <a href="@Url.Action("Index", "CitasPaciente")" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    // Validación del lado del cliente
+    (function () {
+        'use strict';
+        window.addEventListener('load', function () {
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+
+    // Función para convertir hora de 12 horas (desde dropdowns) a 24 horas (TimeSpan)
+    function convertirDropdowns12a24(horaSelect, minutoSelect, periodoSelect) {
+        var hora = horaSelect.value;
+        var minuto = minutoSelect.value;
+        var periodo = periodoSelect.value;
+        
+        if (!hora || !minuto || !periodo) {
+            return null;
+        }
+        
+        var horas = parseInt(hora);
+        var minutos = parseInt(minuto);
+        periodo = periodo.toUpperCase();
+        
+        // Convertir a 24 horas
+        if (periodo === 'PM' && horas !== 12) {
+            horas += 12;
+        } else if (periodo === 'AM' && horas === 12) {
+            horas = 0;
+        }
+        
+        // Retornar en formato HH:MM:SS para TimeSpan
+        return horas.toString().padStart(2, '0') + ':' + minutos.toString().padStart(2, '0') + ':00';
+    }
+
+    // Función para validar que todos los dropdowns estén seleccionados
+    function validarDropdownsHora(horaSelect, minutoSelect, periodoSelect) {
+        return horaSelect.value && minutoSelect.value && periodoSelect.value;
+    }
+
+    // Función para actualizar el campo oculto cuando cambian los dropdowns
+    function actualizarHoraOculta(horaSelect, minutoSelect, periodoSelect, campoOculto) {
+        if (validarDropdownsHora(horaSelect, minutoSelect, periodoSelect)) {
+            var hora24 = convertirDropdowns12a24(horaSelect, minutoSelect, periodoSelect);
+            if (hora24) {
+                campoOculto.value = hora24;
+            }
+        } else {
+            campoOculto.value = '';
+        }
+    }
+
+    // Referencias a los elementos
+    var horaInicioHora = document.getElementById('horaInicioHora');
+    var horaInicioMinuto = document.getElementById('horaInicioMinuto');
+    var horaInicioPeriodo = document.getElementById('horaInicioPeriodo');
+    var horaInicio24 = document.getElementById('horaInicio24');
+    
+    var horaFinHora = document.getElementById('horaFinHora');
+    var horaFinMinuto = document.getElementById('horaFinMinuto');
+    var horaFinPeriodo = document.getElementById('horaFinPeriodo');
+    var horaFin24 = document.getElementById('horaFin24');
+
+    // Actualizar campo oculto cuando cambian los dropdowns de hora inicio
+    horaInicioHora.addEventListener('change', function() {
+        actualizarHoraOculta(horaInicioHora, horaInicioMinuto, horaInicioPeriodo, horaInicio24);
+        validarHoras();
+    });
+    horaInicioMinuto.addEventListener('change', function() {
+        actualizarHoraOculta(horaInicioHora, horaInicioMinuto, horaInicioPeriodo, horaInicio24);
+        validarHoras();
+    });
+    horaInicioPeriodo.addEventListener('change', function() {
+        actualizarHoraOculta(horaInicioHora, horaInicioMinuto, horaInicioPeriodo, horaInicio24);
+        validarHoras();
+    });
+
+    // Actualizar campo oculto cuando cambian los dropdowns de hora fin
+    horaFinHora.addEventListener('change', function() {
+        actualizarHoraOculta(horaFinHora, horaFinMinuto, horaFinPeriodo, horaFin24);
+        validarHoras();
+    });
+    horaFinMinuto.addEventListener('change', function() {
+        actualizarHoraOculta(horaFinHora, horaFinMinuto, horaFinPeriodo, horaFin24);
+        validarHoras();
+    });
+    horaFinPeriodo.addEventListener('change', function() {
+        actualizarHoraOculta(horaFinHora, horaFinMinuto, horaFinPeriodo, horaFin24);
+        validarHoras();
+    });
+
+    // Función para validar que la hora de fin sea mayor que la hora de inicio
+    function validarHoras() {
+        var errorHoraFin = document.getElementById('errorHoraFin');
+        
+        if (validarDropdownsHora(horaInicioHora, horaInicioMinuto, horaInicioPeriodo) &&
+            validarDropdownsHora(horaFinHora, horaFinMinuto, horaFinPeriodo)) {
+            
+            var horaInicio24Val = horaInicio24.value;
+            var horaFin24Val = horaFin24.value;
+            
+            if (horaInicio24Val && horaFin24Val && horaInicio24Val >= horaFin24Val) {
+                errorHoraFin.style.display = 'block';
+                horaFinHora.classList.add('is-invalid');
+                horaFinMinuto.classList.add('is-invalid');
+                horaFinPeriodo.classList.add('is-invalid');
+            } else {
+                errorHoraFin.style.display = 'none';
+                horaFinHora.classList.remove('is-invalid');
+                horaFinMinuto.classList.remove('is-invalid');
+                horaFinPeriodo.classList.remove('is-invalid');
+            }
+        }
+    }
+
+    // Validar antes de enviar el formulario
+    var form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        var errorHoraInicio = document.getElementById('errorHoraInicio');
+        var errorHoraFin = document.getElementById('errorHoraFin');
+        
+        // Validar hora inicio
+        if (!validarDropdownsHora(horaInicioHora, horaInicioMinuto, horaInicioPeriodo)) {
+            e.preventDefault();
+            errorHoraInicio.style.display = 'block';
+            horaInicioHora.classList.add('is-invalid');
+            horaInicioMinuto.classList.add('is-invalid');
+            horaInicioPeriodo.classList.add('is-invalid');
+            return false;
+        } else {
+            errorHoraInicio.style.display = 'none';
+            horaInicioHora.classList.remove('is-invalid');
+            horaInicioMinuto.classList.remove('is-invalid');
+            horaInicioPeriodo.classList.remove('is-invalid');
+        }
+        
+        // Validar hora fin
+        if (!validarDropdownsHora(horaFinHora, horaFinMinuto, horaFinPeriodo)) {
+            e.preventDefault();
+            errorHoraFin.style.display = 'block';
+            errorHoraFin.textContent = 'Por favor seleccione hora, minutos y AM/PM.';
+            horaFinHora.classList.add('is-invalid');
+            horaFinMinuto.classList.add('is-invalid');
+            horaFinPeriodo.classList.add('is-invalid');
+            return false;
+        }
+        
+        // Validar que la hora de fin sea mayor que la hora de inicio
+        var horaInicio24Val = horaInicio24.value;
+        var horaFin24Val = horaFin24.value;
+        
+        if (horaInicio24Val && horaFin24Val && horaInicio24Val >= horaFin24Val) {
+            e.preventDefault();
+            errorHoraFin.style.display = 'block';
+            errorHoraFin.textContent = 'La hora de fin debe ser mayor que la hora de inicio.';
+            horaFinHora.classList.add('is-invalid');
+            horaFinMinuto.classList.add('is-invalid');
+            horaFinPeriodo.classList.add('is-invalid');
+            return false;
+        } else {
+            errorHoraFin.style.display = 'none';
+            horaFinHora.classList.remove('is-invalid');
+            horaFinMinuto.classList.remove('is-invalid');
+            horaFinPeriodo.classList.remove('is-invalid');
+        }
+    });
+
+    // Establecer fecha mínima como hoy
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('fecha').setAttribute('min', today);
+
+    // Corregir placeholder del select de médicos (problema de codificación)
+    (function() {
+        function corregirPlaceholder() {
+            var placeholderOption = document.getElementById('placeholder-medico');
+            if (placeholderOption) {
+                // Usar innerHTML para forzar la decodificación de la entidad HTML
+                placeholderOption.innerHTML = 'Seleccione un m&eacute;dico';
+                // Si aún aparece mal, usar texto directo
+                if (placeholderOption.textContent.includes('Ã©') || placeholderOption.textContent.includes('&eacute;')) {
+                    placeholderOption.textContent = 'Seleccione un médico';
+                }
+            }
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', corregirPlaceholder);
+        } else {
+            corregirPlaceholder();
+        }
+    })();
+</script>
+

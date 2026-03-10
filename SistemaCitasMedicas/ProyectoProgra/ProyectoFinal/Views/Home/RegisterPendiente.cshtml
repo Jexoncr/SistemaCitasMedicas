@@ -1,0 +1,12 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutInterno.cshtml";
+    ViewBag.Title = "Registro";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-success">
+        <h4>Registro recibido</h4>
+        <p>Te enviamos un correo para confirmar tu cuenta. Revisa tu bandeja (y spam).</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Index","Home")">Volver</a>
+</div>
